@@ -1,0 +1,20 @@
+﻿@model AppointmentSystem.Domain.Entities.Customer
+
+<h1>Müşteri Sil</h1>
+
+<p>Bu müşteriyi silmek istediğinize emin misiniz?</p>
+
+<p>Ad: @Model.Name</p>
+<p>Soyad: @Model.Surname</p>
+<p>Telefon: @Model.Phone</p>
+<p>Email: @Model.Email</p>
+
+<form asp-action="Delete" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit">Evet, Sil</button>
+
+</form>
+
+<a asp-action="Index">Vazgeç</a>

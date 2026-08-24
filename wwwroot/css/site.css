@@ -1,0 +1,61 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+    background-color: #F7F3ED;
+    margin-bottom: 60px;
+}
+.nav-button {
+    background-color: #F0E6D6;
+    background-image: radial-gradient(circle, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.5) 9%, transparent 15%), radial-gradient(circle, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.55) 9%, transparent 15%), radial-gradient(circle, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.55) 9%, transparent 15%);
+    background-size: 26px 26px, 26px 26px, 26px 26px;
+    background-position: 0 0, 13px 13px, 6px 20px;
+    color: #80634b;
+    padding: 8px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    display: inline-block;
+}
+
+
+    .nav-button:hover {
+        background-color: #E4D6BF;
+        transform: translateY(-2px);
+        color: #3D2F24;
+    }
+
+}
+    .navbar-brand {
+    transition: text-shadow 0.2s ease, transform 0.2s ease;
+}
+
+    .navbar-brand:hover {
+          text-shadow: 0 0 14px rgba(255, 20, 147, 0.6);
+      
+        }
+
+ .navbar-nav .nav-item {
+    margin-right: 12px;
+ }
+
+    .navbar-nav .nav-item:last-child {
+        margin-right: 0;
+    } 

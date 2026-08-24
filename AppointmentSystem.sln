@@ -1,0 +1,49 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37411.7
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppointmentSystem", "AppointmentSystem.csproj", "{AD818418-470C-49FE-B440-18DC8FCC0E65}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppointmentSystem.Domain", "..\AppointmentSystem.Domain\AppointmentSystem.Domain.csproj", "{9A2CFB7E-249B-4DD7-9CB6-C351A41CC15E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppointmentSystem.Application", "..\AppointmentSystem.Application\AppointmentSystem.Application.csproj", "{47900459-94B0-43C5-A6B7-74415A8EFB97}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppointmentSystem.Persistence", "..\AppointmentSystem.Persistence\AppointmentSystem.Persistence.csproj", "{9687A3B7-3DEC-4753-BFB0-E1C8605268CF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppointmentSystem.Infrastructure", "..\AppointmentSystem.Infrastructure\AppointmentSystem.Infrastructure.csproj", "{04826898-C59D-49CF-A2A8-4DD7BF9F3E2D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AD818418-470C-49FE-B440-18DC8FCC0E65}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AD818418-470C-49FE-B440-18DC8FCC0E65}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AD818418-470C-49FE-B440-18DC8FCC0E65}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AD818418-470C-49FE-B440-18DC8FCC0E65}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9A2CFB7E-249B-4DD7-9CB6-C351A41CC15E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9A2CFB7E-249B-4DD7-9CB6-C351A41CC15E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9A2CFB7E-249B-4DD7-9CB6-C351A41CC15E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9A2CFB7E-249B-4DD7-9CB6-C351A41CC15E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{47900459-94B0-43C5-A6B7-74415A8EFB97}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{47900459-94B0-43C5-A6B7-74415A8EFB97}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{47900459-94B0-43C5-A6B7-74415A8EFB97}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{47900459-94B0-43C5-A6B7-74415A8EFB97}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9687A3B7-3DEC-4753-BFB0-E1C8605268CF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9687A3B7-3DEC-4753-BFB0-E1C8605268CF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9687A3B7-3DEC-4753-BFB0-E1C8605268CF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9687A3B7-3DEC-4753-BFB0-E1C8605268CF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{04826898-C59D-49CF-A2A8-4DD7BF9F3E2D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{04826898-C59D-49CF-A2A8-4DD7BF9F3E2D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{04826898-C59D-49CF-A2A8-4DD7BF9F3E2D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{04826898-C59D-49CF-A2A8-4DD7BF9F3E2D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {AA740B86-2ECE-4DBB-943A-877818718B9A}
+	EndGlobalSection
+EndGlobal

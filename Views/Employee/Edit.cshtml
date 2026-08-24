@@ -1,0 +1,27 @@
+﻿@model AppointmentSystem.Domain.Entities.Employee
+<h1>Çalışan Düzenle</h1>
+<form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" />
+
+        <div>
+            <label>Ad</label>
+            <input asp-for="Name" />
+        </div>
+
+        <div>
+            <label>Soyad</label>
+            <input asp-for="Surname" />
+        </div>
+
+        <div>
+            <label>Telefon</label>
+            <input asp-for="Phone" />
+        </div>
+
+        <div>
+            <label>Email</label>
+            <input asp-for="Email" />
+        </div>
+
+        <button type="submit">Güncelle</button>
+          </form>

@@ -1,0 +1,41 @@
+﻿@model List<AppointmentSystem.Domain.Entities.Customer>
+
+<h1>Müşteriler</h1>
+
+<a asp-action="Create">Yeni Müşteri Ekle</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Ad</th>
+            <th>Soyad</th>
+            <th>Telefon</th>
+            <th>Email</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var customer in Model)
+        {
+            <tr>
+                <td>@customer.Name</td>
+                <td>@customer.Surname</td>
+                <td>@customer.Phone</td>
+                <td>@customer.Email</td>
+
+                <td>
+                    <a asp-action="Edit" asp-route-id="@customer.Id">
+                        Düzenle
+                    </a>
+
+                    |
+
+                    <a asp-action="Delete" asp-route-id="@customer.Id">
+                        Sil
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

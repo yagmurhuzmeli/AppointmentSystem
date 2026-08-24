@@ -1,0 +1,21 @@
+﻿@model AppointmentSystem.Domain.Entities.Service
+
+<h1>Hizmet Sil</h1>
+
+<h3>Bu hizmeti silmek istediğinize emin misiniz?</h3>
+
+<div>
+    <p><strong>Hizmet Adı:</strong> @Model.Name</p>
+    <p><strong>Fiyat:</strong> @Model.Price</p>
+    <p><strong>Süre:</strong> @Model.Duration dakika</p>
+</div>
+
+<form asp-action="Delete" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit">Sil</button>
+
+    <a asp-action="Index">İptal</a>
+
+</form>

@@ -1,0 +1,41 @@
+﻿@model List<AppointmentSystem.Domain.Entities.Employee>
+
+<h1>Çalışanlar</h1>
+<a asp-action="Create" class="btn btn-success shadow-sm mb-4">
+    <i i class="bi bi-person-plus-fill"> </i>Yeni Çalışan</a>
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Ad</th>
+            
+            <th>Soyad</th>
+            
+            <th>Telefon</th>
+            
+            <th>Email</th>
+           
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var employee in Model)
+        {
+            <tr>
+                <td>@employee.Name</td>
+                <td>@employee.Surname</td>
+                <td>@employee.Phone</td>
+                <td>@employee.Email</td>
+                <td>
+					<a asp-action="Edit" asp-route-id="@employee.Id" class = "btn btn-warning">Düzenle</a>
+                    
+                    <a asp-action="Delete" asp-route-id="@employee.Id" class = "btn btn-danger"> Sil</a>
+                    
+                    
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

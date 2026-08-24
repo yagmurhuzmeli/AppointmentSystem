@@ -1,0 +1,33 @@
+﻿@model AppointmentSystem.Domain.Entities.Service
+
+<h1>Hizmet Düzenle</h1>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div>
+        <label asp-for="Name">Hizmet Adı</label>
+        <input asp-for="Name" />
+    </div>
+
+    <div>
+        <label asp-for="Price">Fiyat</label>
+        <input asp-for="Price" />
+    </div>
+
+    <div>
+        <label asp-for="Duration">Süre</label>
+        <input asp-for="Duration" />
+    </div>
+
+    <div>
+        <label asp-for="ImageUrl">Resim URL</label>
+        <input asp-for="ImageUrl" />
+    </div>
+
+    <button type="submit">Kaydet</button>
+
+</form>
+
+<a asp-action="Index">Hizmetlere Dön</a>
