@@ -1,37 +1,39 @@
-using AppointmentSystem.Application.Interfaces;
-using AppointmentSystem.Persistence.Repositories;
-using AppointmentSystem.Persistence.Contexts;
+
 using Microsoft.EntityFrameworkCore;
 using AppointmentSystem.Application.Interfaces;
+using AppointmentSystem.Persistence.Data;
 using AppointmentSystem.Persistence.Repositories;
+using AppointmentSystem.Infrastructure.Services;
+
 var builder = WebApplication.CreateBuilder(args);
+
+// Veritabaný baðlantýsý
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")));
 
-builder.Services.AddScoped(typeof(IGenericRepository<>),
-    typeof(GenericRepository<>));
-// Add services to the container.
-builder.Services.AddControllersWithViews();
+// Generic Repository kaydý
 builder.Services.AddScoped(
     typeof(IGenericRepository<>),
     typeof(GenericRepository<>));
 
+// Dosya yükleme servisi kaydý
+builder.Services.AddScoped<IFileService, FileService>();
+
+// MVC servisleri
+builder.Services.AddControllersWithViews();
+
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
-
 app.UseRouting();
-
 app.UseAuthorization();
 
 app.MapControllerRoute(

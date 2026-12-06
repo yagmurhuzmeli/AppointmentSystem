@@ -1,144 +1,154 @@
-﻿using AppointmentSystem.Application.Interfaces;
+﻿
+using AppointmentSystem.Application.Interfaces;
 using AppointmentSystem.Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-namespace AppointmentSystem.Controllers;
 
-public class AppointmentController : Controller
+namespace AppointmentSystem.Controllers
 {
-    private readonly IGenericRepository<Appointment> _repository;
-    private readonly IGenericRepository<Employee> _employeeRepository;
-    private readonly IGenericRepository<Customer> _customerRepository;
-    private readonly IGenericRepository<Service> _serviceRepository;
-    public AppointmentController(IGenericRepository<Appointment> repository,
-                                  IGenericRepository<Employee> employeeRepository,
-                                  IGenericRepository<Customer> customerRepository,
-                                  IGenericRepository<Service> serviceRepository)
+    public class AppointmentController : Controller
     {
-        _repository = repository;
-        _employeeRepository = employeeRepository;
-        _customerRepository = customerRepository;
-        _serviceRepository = serviceRepository;
-    }
+        private readonly IGenericRepository<Appointment> _repository;
+        private readonly IGenericRepository<Employee> _employeeRepository;
+        private readonly IGenericRepository<Customer> _customerRepository;
+        private readonly IGenericRepository<Service> _serviceRepository;
 
-    [HttpGet]
-    public async Task<IActionResult> Index()
-          {
-        var appointments = await _repository.GetAllAsync(
-            a => a.Employee,
-            a => a.Customer,
-            a => a.Service
-        );
-        return View(appointments);
-    }
-    [HttpGet]
-    public async Task<IActionResult> Details(int id)
-    {
-        var appointment = await _repository.GetByIdAsync(id);
-
-        if (appointment == null)
+        public AppointmentController(
+            IGenericRepository<Appointment> repository,
+            IGenericRepository<Employee> employeeRepository,
+            IGenericRepository<Customer> customerRepository,
+            IGenericRepository<Service> serviceRepository)
         {
-            return NotFound();
+            _repository = repository;
+            _employeeRepository = employeeRepository;
+            _customerRepository = customerRepository;
+            _serviceRepository = serviceRepository;
         }
 
-        return View(appointment);
-    }
+        public async Task<IActionResult> Index()
+        {
+            var appointments = await _repository.GetAllAsync(
+                a => a.Employee,
+                a => a.Customer,
+                a => a.Service);
 
-    [HttpGet]
-    public async Task<IActionResult> Create()
-    {
-        var employees = await _employeeRepository.GetAllAsync();
-        var customers = await _customerRepository.GetAllAsync();
-        var services = await _serviceRepository.GetAllAsync();
+            return View(appointments);
+        }
 
-        ViewBag.Employees = new SelectList(employees, "Id", "Name");
-        ViewBag.Customers = new SelectList(customers, "Id", "Name");
-        ViewBag.Services = new SelectList(services, "Id", "Name");
+        public async Task<IActionResult> Details(int id)
+        {
+            var appointment = await _repository.GetByIdAsync(
+                id, a => a.Employee, a => a.Customer, a => a.Service);
 
-        return View();
-    }
-    [HttpPost]
-    public async Task<IActionResult> Create(Appointment appointment)
-    {
-        if (!ModelState.IsValid)
+            if (appointment == null)
+                return NotFound();
+
+            return View(appointment);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Create()
+        {
+            await LoadDropdowns();
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(Appointment appointment)
+        {
+            if (!ModelState.IsValid)
+            {
+                await LoadDropdowns();
+                return View(appointment);
+            }
+
+            await _repository.AddAsync(appointment);
+            await _repository.SaveAsync();
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id)
+        {
+            var appointment = await _repository.GetByIdAsync(id);
+
+            if (appointment == null)
+                return NotFound();
+
+            await LoadDropdowns(
+                appointment.EmployeeId,
+                appointment.CustomerId,
+                appointment.ServiceId);
+
+            return View(appointment);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(Appointment appointment)
+        {
+            if (!ModelState.IsValid)
+            {
+                await LoadDropdowns(
+                    appointment.EmployeeId,
+                    appointment.CustomerId,
+                    appointment.ServiceId);
+
+                return View(appointment);
+            }
+
+            _repository.Update(appointment);
+            await _repository.SaveAsync();
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var appointment = await _repository.GetByIdAsync(
+                id, a => a.Employee, a => a.Customer, a => a.Service);
+
+            if (appointment == null)
+                return NotFound();
+
+            return View(appointment);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            var appointment = await _repository.GetByIdAsync(id);
+
+            if (appointment == null)
+                return NotFound();
+
+            _repository.Delete(appointment);
+            await _repository.SaveAsync();
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        private async Task LoadDropdowns(
+            int? employeeId = null,
+            int? customerId = null,
+            int? serviceId = null)
         {
             var employees = await _employeeRepository.GetAllAsync();
             var customers = await _customerRepository.GetAllAsync();
             var services = await _serviceRepository.GetAllAsync();
 
-            ViewBag.Employees = new SelectList(employees, "Id", "Name");
-            ViewBag.Customers = new SelectList(customers, "Id", "Name");
-            ViewBag.Services = new SelectList(services, "Id", "Name");
+            ViewBag.Employees = new SelectList(
+                employees, "Id", "Name", employeeId);
 
-            return View(appointment);
+            ViewBag.Customers = new SelectList(
+                customers, "Id", "Name", customerId);
+
+            ViewBag.Services = new SelectList(
+                services, "Id", "Name", serviceId);
         }
-
-        await _repository.AddAsync(appointment);
-
-        return RedirectToAction(nameof(Index));
-    }
-
-    [HttpGet]
-    public async Task<IActionResult> Edit(int id)
-    {
-        var appointment = await _repository.GetByIdAsync(id);
-        if (appointment == null)
-        {
-            return NotFound();
-        }
-
-        var employees = await _employeeRepository.GetAllAsync();
-        var customers = await _customerRepository.GetAllAsync();
-        var services = await _serviceRepository.GetAllAsync();
-        ViewBag.Employees = new SelectList(employees, "Id", "Name", appointment.EmployeeId);
-        ViewBag.Customers = new SelectList(customers, "Id", "Name", appointment.CustomerId);
-        ViewBag.Services = new SelectList(services, "Id", "Name", appointment.ServiceId);
-
-        return View(appointment);
-    }
-
-    [HttpPost]
-    public async Task<IActionResult> Edit(Appointment appointment)
-    {
-        if (!ModelState.IsValid)
-        {
-            var employees = await _employeeRepository.GetAllAsync();
-            var customers = await _customerRepository.GetAllAsync();
-            var services = await _serviceRepository.GetAllAsync();
-            ViewBag.Employees = new SelectList(employees, "Id", "Name", appointment.EmployeeId);
-            ViewBag.Customers = new SelectList(customers, "Id", "Name", appointment.CustomerId);
-            ViewBag.Services = new SelectList(services, "Id", "Name", appointment.ServiceId);
-            return View(appointment);
-        }
-
-        await _repository.UpdateAsync(appointment);
-        return RedirectToAction(nameof(Index));
-    }
-    [HttpGet]
-    public async Task<IActionResult> Delete(int id)
-    {
-        var appointment = await _repository.GetByIdAsync(id);
-
-        if (appointment == null)
-        {
-            return NotFound();
-        }
-
-        return View(appointment);
-    }
-
-    [HttpPost]
-    public async Task<IActionResult> DeleteConfirmed(int id)
-    {
-        var appointment = await _repository.GetByIdAsync(id);
-
-        if (appointment == null)
-        {
-            return NotFound();
-        }
-
-        await _repository.DeleteAsync(appointment);
-
-        return RedirectToAction(nameof(Index));
     }
 }

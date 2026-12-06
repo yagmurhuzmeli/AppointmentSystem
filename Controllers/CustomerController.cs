@@ -1,4 +1,5 @@
-﻿using AppointmentSystem.Application.Interfaces;
+﻿
+using AppointmentSystem.Application.Interfaces;
 using AppointmentSystem.Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
 
@@ -16,7 +17,6 @@ namespace AppointmentSystem.Controllers
         public async Task<IActionResult> Index()
         {
             var customers = await _repository.GetAllAsync();
-
             return View(customers);
         }
 
@@ -30,6 +30,7 @@ namespace AppointmentSystem.Controllers
         public async Task<IActionResult> Create(Customer customer)
         {
             await _repository.AddAsync(customer);
+            await _repository.SaveAsync();
 
             return RedirectToAction("Index");
         }
@@ -40,9 +41,7 @@ namespace AppointmentSystem.Controllers
             var customer = await _repository.GetByIdAsync(id);
 
             if (customer == null)
-            {
                 return NotFound();
-            }
 
             return View(customer);
         }
@@ -50,7 +49,8 @@ namespace AppointmentSystem.Controllers
         [HttpPost]
         public async Task<IActionResult> Edit(Customer customer)
         {
-            await _repository.UpdateAsync(customer);
+            _repository.Update(customer);
+            await _repository.SaveAsync();
 
             return RedirectToAction("Index");
         }
@@ -61,9 +61,7 @@ namespace AppointmentSystem.Controllers
             var customer = await _repository.GetByIdAsync(id);
 
             if (customer == null)
-            {
                 return NotFound();
-            }
 
             return View(customer);
         }
@@ -75,7 +73,8 @@ namespace AppointmentSystem.Controllers
 
             if (customer != null)
             {
-                await _repository.DeleteAsync(customer);
+                _repository.Delete(customer);
+                await _repository.SaveAsync();
             }
 
             return RedirectToAction("Index");
